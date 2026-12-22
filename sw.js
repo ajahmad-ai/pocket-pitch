@@ -1,8 +1,8 @@
 // Pocket Pitch offline helper.
 // Always tries the network first, so friends get the newest version when online,
 // and falls back to the last saved copy when there is no internet.
-const CACHE = 'pocket-pitch-v1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'pocket-pitch-v2';
+const CORE = ['./', './index.html', './manifest.webmanifest', './football-192.png', './football-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
