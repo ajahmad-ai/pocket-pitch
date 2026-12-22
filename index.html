@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pocket Pitch</title>
+<meta name="theme-color" content="#0b1116">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pocket Pitch">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Pocket Pitch is a browser football (soccer) game: five-a-side matches between national teams such as Argentina, Brazil, France, Morocco, the UAE and Qatar, each with its flag and kit. You play against the computer or a friend on one keyboard, or with a joystick and buttons on a phone. A TV-style camera follows the ball across a floodlit stadium with a crowd, goals with nets, a scoreboard, a mini radar and goal celebrations. Every goal sets off a celebration: the scorer runs to the corner flag for a knee slide, a somersault or airplane arms, teammates pile in, the camera zooms in and fireworks go up, followed by a slow-motion instant replay. A sprint button gives ten seconds of extra speed, then a five-second countdown before it can be used again. At full time the winners lift a trophy. It plays like a classic arcade soccer game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,17 +26,17 @@ h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margi
 #stage{position:fixed;inset:0;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{display:block;width:100%;height:100%}
 
-#hud{position:absolute;top:10px;left:10px;display:flex;align-items:stretch;line-height:1;font:700 clamp(14px,2.4vmin,21px) 'Barlow Condensed',sans-serif;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.55);white-space:nowrap}
+#hud{position:absolute;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));display:flex;align-items:stretch;line-height:1;font:700 clamp(14px,2.4vmin,21px) 'Barlow Condensed',sans-serif;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.55);white-space:nowrap}
 .hs{display:flex;align-items:center;gap:7px;padding:6px 10px;background:#0b1a13}
 .hs svg{display:block;width:1.45em;height:auto;border-radius:2px}
 .hsc{display:flex;align-items:center;gap:6px;padding:6px 11px;background:#f3f6ef;color:#0b1a13;font-weight:800;font-size:1.2em}
 .hclk{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:4px 10px;background:var(--acc);color:#1c1500;min-width:3.8em}
 .hclk small{font:600 .55em Barlow,sans-serif}
-#tools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+#tools{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:flex;gap:6px}
 .ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(6,24,15,.85)}
 .ic svg{width:22px;height:22px}
 .ic[hidden]{display:none}
-body[data-screen=menu] #hud,body[data-screen=menu] #tools,body[data-screen=howto] #hud,body[data-screen=howto] #tools{display:none}
+body[data-screen=menu] #hud,body[data-screen=menu] #tools,body[data-screen=howto] #hud,body[data-screen=howto] #tools,body[data-screen=app] #hud,body[data-screen=app] #tools{display:none}
 
 #ban{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;pointer-events:none;line-height:1;background:var(--bc,rgba(4,20,12,.86));color:var(--bt,#fff);padding:14px 16px 16px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 #ban[hidden]{display:none}
@@ -44,7 +50,7 @@ body[data-screen=menu] #hud,body[data-screen=menu] #tools,body[data-screen=howto
 .pop{animation:pop .38s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:translateY(-50%) scaleX(.15);opacity:0}to{transform:translateY(-50%) scaleX(1);opacity:1}}
 
-.ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(2,10,6,.62);z-index:10;overflow:auto}
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left));background:rgba(2,10,6,.62);z-index:10;overflow:auto}
 .ov[hidden]{display:none}
 #menu{background:linear-gradient(90deg,rgba(2,10,6,.86),rgba(2,10,6,.25))}
 @media(min-width:980px){#menu{justify-items:start;padding-left:5vw}}
@@ -80,6 +86,14 @@ h3{font-size:22px;font-weight:700;margin:6px 0 10px}
 .rules li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
 kbd{display:inline-block;min-width:26px;padding:3px 6px;margin:1px 2px 1px 0;border-radius:6px;background:var(--deep);border:1px solid var(--line);border-bottom-width:3px;font:700 14px 'Barlow Condensed',sans-serif;text-align:center;line-height:1.1}
 .note{color:var(--mute);font-size:15px;margin:12px 0 0}
+.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0 4px;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#1c1500;font:800 19px 'Barlow Condensed',sans-serif}
+.steps b{color:var(--acc)}
+.steps svg{width:1.25em;height:1.25em;vertical-align:-.25em;margin:0 .12em}
+#mApp{display:flex;align-items:center;justify-content:center;gap:8px}
+#mApp[hidden]{display:none}
+#mApp svg{width:20px;height:20px;flex:none}
 .final{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:16px 0 8px;text-align:center}
 .fs{display:grid;justify-items:center;gap:6px;font-weight:700;line-height:1.2}
 .fs svg{width:54px;height:auto;border-radius:4px}
@@ -95,13 +109,13 @@ kbd{display:inline-block;min-width:26px;padding:3px 6px;margin:1px 2px 1px 0;bor
 #touch{display:none}
 body.touch[data-screen=game] #touch{display:block}
 #tzone{position:fixed;left:0;top:22%;bottom:0;width:50%;z-index:4;touch-action:none}
-#joy{position:fixed;left:110px;top:calc(100% - 110px);width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);pointer-events:none;z-index:5;opacity:.65}
+#joy{position:fixed;left:calc(110px + env(safe-area-inset-left));top:calc(100% - 110px);width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);pointer-events:none;z-index:5;opacity:.65}
 #joy.on{opacity:1}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .tb{position:fixed;z-index:5;border-radius:50%;border:0;display:grid;place-items:center;font:800 19px 'Barlow Condensed',sans-serif;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-#tShoot{right:24px;bottom:28px;width:96px;height:96px;background:var(--acc);color:#1c1500;font-size:22px}
-#tPass{right:132px;bottom:20px;width:74px;height:74px;background:rgba(243,246,239,.94);color:#0b1a13}
-#tSprint{right:40px;bottom:138px;width:64px;height:64px;background:#ff8a3c;color:#1c1000;font-size:17px}
+#tShoot{right:calc(24px + env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));width:96px;height:96px;background:var(--acc);color:#1c1500;font-size:22px}
+#tPass{right:calc(132px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:74px;height:74px;background:rgba(243,246,239,.94);color:#0b1a13}
+#tSprint{right:calc(40px + env(safe-area-inset-right));bottom:calc(138px + env(safe-area-inset-bottom));width:64px;height:64px;background:#ff8a3c;color:#1c1000;font-size:17px}
 #tSprint.on{background:conic-gradient(#ff8a3c calc(var(--p,1)*1turn),#6b3a1c 0);color:#fff;font-size:24px}
 #tSprint.cd{background:conic-gradient(rgba(255,255,255,.7) calc(var(--p,0)*1turn),rgba(255,255,255,.2) 0);color:#fff;font-size:24px}
 #rot{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;background:rgba(6,24,15,.92);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;white-space:nowrap}
@@ -117,6 +131,12 @@ body.touch[data-screen=game] #touch{display:block}
  .mA{grid-area:a}.mB{grid-area:b}.act{grid-area:c;align-self:end}
  #menu .card{width:min(100%,820px)}
  #menu .sub{display:none}
+ #app .card{width:min(100%,660px)}
+ #app .sub{margin:4px 0 0;max-width:none}
+ .steps{gap:6px;margin:10px 0 0}
+ .steps li{grid-template-columns:28px minmax(0,1fr);gap:10px}
+ .steps li::before{width:28px;height:28px;font-size:16px}
+ #app .note{margin-top:8px;font-size:14px}
  .tm{padding:6px 2px 5px}
 }
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
@@ -169,9 +189,19 @@ body.touch[data-screen=game] #touch{display:block}
       </div>
       <div class="act">
         <button class="go" id="mGo">Kick off</button>
-        <div class="links"><button class="ghost" id="mHow">How to play</button></div>
+        <div class="links"><button class="ghost" id="mHow">How to play</button><button class="ghost" id="mApp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install app</button></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="ov" id="app" hidden>
+  <div class="card">
+    <h2>Play full screen</h2>
+    <p class="sub">Add Pocket Pitch to your home screen. It then opens like an app: full screen, with no browser bar, and it plays without internet too.</p>
+    <ol class="steps" id="apS"></ol>
+    <p class="note" id="apN"></p>
+    <button class="go" id="aOk">Got it</button>
   </div>
 </section>
 
@@ -194,6 +224,7 @@ body.touch[data-screen=game] #touch{display:block}
         <h3>Phone</h3>
         <ul class="rules">
           <li>Turn the phone sideways.</li>
+          <li>For full screen with no browser bar, add it to your home screen. Tap Install app on the menu to see how.</li>
           <li>Put your left thumb anywhere on the left half of the screen and slide it to run.</li>
           <li>Tap the yellow Shoot button to shoot, and the white button to pass or tackle.</li>
           <li>Tap the orange Sprint button to run faster for 10 seconds.</li>
@@ -1269,7 +1300,7 @@ function buildMenu(){
   $('diffBox').hidden=cfg.mode===2;
 }
 function saveCfg(){store.set('pp2-cfg',cfg)}
-function startGame(){paused=false;newMatch(false);show(null)}
+function startGame(){goFull();paused=false;newMatch(false);show(null)}
 function toMenu(){paused=false;newMatch(true);show('menu')}
 function pause(){if(screen!=='game')return;paused=true;keys.clear();touch.s=touch.p=touch.r=false;$('pF').innerHTML=finalHTML();show('pause')}
 function resume(){paused=false;show(null)}
@@ -1288,7 +1319,38 @@ $('eRe').onclick=()=>{audioInit();startGame()};
 $('eMenu').onclick=toMenu;
 $('bPause').onclick=()=>{if(screen==='game')pause();else if(screen==='pause')resume()};
 $('bMute').onclick=()=>{audioInit();setMute(!SND.muted)};
-if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+/* ---------- full screen & install as an app ---------- */
+const WEB=window.top===window&&location.protocol==='https:'&&!/claude|anthropic/i.test(location.hostname);
+const APP=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
+const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEv=null;
+function appBtn(){$('mApp').hidden=!(WEB&&!APP&&document.body.classList.contains('touch'))}
+function goFull(){
+  if(APP||!document.body.classList.contains('touch')||document.fullscreenElement||!document.fullscreenEnabled)return;
+  try{const r=document.documentElement.requestFullscreen({navigationUI:'hide'});
+    if(r&&r.then)r.then(()=>{try{const o=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(o&&o.catch)o.catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}
+}
+if(WEB){
+  try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}catch(_){}
+  if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;appBtn()});
+  addEventListener('appinstalled',()=>{instEv=null;$('mApp').hidden=true});
+}
+const ICO={
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',
+  add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-label="menu"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>'
+};
+$('mApp').onclick=()=>{
+  if(instEv){const e=instEv;instEv=null;e.prompt();return}
+  $('apS').innerHTML=IOS
+    ?`<li><span>Tap the Share button ${ICO.share} in Safari.</span></li><li><span>Scroll down and tap <b>Add to Home Screen</b> ${ICO.add}</span></li><li><span>Tap <b>Add</b>, then open Pocket Pitch from your home screen.</span></li>`
+    :`<li><span>Tap the menu ${ICO.dots} at the top right of Chrome.</span></li><li><span>Tap <b>Add to Home screen</b> or <b>Install app</b>.</span></li><li><span>Tap <b>Install</b>, then open Pocket Pitch from your home screen.</span></li>`;
+  $('apN').textContent='If the link opened inside another app, such as WhatsApp, open it in '+(IOS?'Safari':'Chrome')+' first.';
+  show('app');
+};
+$('aOk').onclick=()=>show('menu');
+if(document.fullscreenEnabled&&document.documentElement.requestFullscreen&&!APP){
   $('bFull').hidden=false;
   $('bFull').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{$('bFull').hidden=true})}catch(e){$('bFull').hidden=true}};
 }
@@ -1297,7 +1359,7 @@ const GK=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter'
 addEventListener('keydown',e=>{
   audioInit();
   if(e.code==='Escape'||e.code==='KeyP'){
-    if(screen==='game')pause();else if(screen==='pause')resume();else if(screen==='howto')$('hGo').click();
+    if(screen==='game')pause();else if(screen==='pause')resume();else if(screen==='howto')$('hGo').click();else if(screen==='app')show('menu');
     return;
   }
   if(screen==='game'){if(GK.has(e.code))e.preventDefault();keys.add(e.code)}
@@ -1309,7 +1371,8 @@ addEventListener('resize',resize);
 
 /* ---------- touch ---------- */
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
-addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
+appBtn();
+addEventListener('touchstart',()=>{document.body.classList.add('touch');appBtn()},{once:true,passive:true});
 {
   const tz=$('tzone'),joy=$('joy'),knob=$('knob'),R=50;
   const upd=e=>{let dx=e.clientX-touch.bx,dy=e.clientY-touch.by;const d=hyp(dx,dy);if(d>R){dx*=R/d;dy*=R/d}touch.x=dx/R;touch.y=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`};
