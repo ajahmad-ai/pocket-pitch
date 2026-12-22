@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pocket Pitch">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="football-180.png">
 <meta name="claude:search" content="Pocket Pitch is a browser football (soccer) game: five-a-side matches between national teams such as Argentina, Brazil, France, Morocco, the UAE and Qatar, each with its flag and kit. You play against the computer or a friend on one keyboard, or with a joystick and buttons on a phone. A TV-style camera follows the ball across a floodlit stadium with a crowd, goals with nets, a scoreboard, a mini radar and goal celebrations. Every goal sets off a celebration: the scorer runs to the corner flag for a knee slide, a somersault or airplane arms, teammates pile in, the camera zooms in and fireworks go up, followed by a slow-motion instant replay. A sprint button gives ten seconds of extra speed, then a five-second countdown before it can be used again. At full time the winners lift a trophy. It plays like a classic arcade soccer game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1331,7 +1331,7 @@ function goFull(){
     if(r&&r.then)r.then(()=>{try{const o=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(o&&o.catch)o.catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}
 }
 if(WEB){
-  try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}catch(_){}
+  try{for(const [rel,href] of[['manifest','manifest.webmanifest'],['icon','football-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}}catch(_){}
   if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;appBtn()});
   addEventListener('appinstalled',()=>{instEv=null;$('mApp').hidden=true});
